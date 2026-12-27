@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="sha256.css">
+</head>
+<body id="body">
+    <div id="hintContainer"></div>
+
+    <div id="simulation">
+        <div id="header">
+            <input id="message" placeholder="信息輸入">
+            <button id="reset" class="button">↺</button>
+            <button id="reverse" class="button">⏴︎</button>
+            <button id="play" class="button">⏯︎</button>
+            <button id="next" class="button">⏵︎</button>
+            <button id="forward" class="button">⏭︎</button>
+            <input id="speed" placeholder="計算速度（微秒）">
+        </div>
+        
+        <div id="convert">
+            <div id="convertTitle">第一步： 輸入處理</div>
+            <div id="message" class="convertContent"></div>
+            <div id="downArrow" class="convertContent">↓ ASCII 標準轉換</div>
+            <div id="ascii" class="convertContent"></div>
+            <div id="downArrow" class="convertContent">↓ 八元二進制轉換</div>
+            <div id="binary" class="convertContent"></div>
+        </div>
+
+        <div id="messageBlock">
+            <div id="messageTitle">第二步： 數據填充</div>
+            <div id="messageContainer">
+                <div id="messageItem"></div>
+                <div id="messagePadding">10000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000</div>
+                <div id="messageLength">00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000</div>
+            </div>
+           
+
+            <div id="description">
+                <div id="itemDescription">白字： 信息字節</div>
+                <div id="paddingDescription" style="color:yellow">黃字： 填充字節</div>
+                <div id="lengthDescription" style="color:lightgreen">綠字：信息長度</div>
+            </div>
+        </div>
+
+        <div id="messageSchedule">
+            <div id="messageScheduleTitle">第三步：消息調度（第1組數據塊）</div>
+
+            <div id="messageScheduleContent">
+                <!-- Message Block appended in JS -->
+            </div>
+        </div>
+        <div id="process">
+            <div id="processTitle">第三步：消息調度</div>
+            <div id="container1">
+
+
+                <div id="container11">
+                    <div id="itemTitle1">
+                    </div>
+                    <hr>
+                    <div id="itemContainer111" class="itemContainer11">
+                        <div class="operator11"></div>
+                        <div class="messageOp11">右旋轉17位元</div>
+                        <div class="messageItemOp11"></div>
+                    </div>
+                    <div id="itemContainer112" class="itemContainer11">
+                        <div class="operator11">⊕</div>
+                        <div class="messageOp11">右旋轉19位元</div>
+                        <div class="messageItemOp11"></div>
+                    </div>
+                    <div id="itemContainer113" class="itemContainer11">
+                        <div class="operator11">⊕</div>
+                        <div class="messageOp11">右移10位元</div>
+                        <div class="messageItemOp11"></div>
+                    </div>
+                    <hr>
+                    <div id="itemContainer114" class="itemContainer11">
+                        <div class="operator11"></div>
+                        <div class="messageOp11"></div>
+                        <div class="messageItemOp11"></div>
+                    </div>
+                </div>
+
+                <div id="container12">
+                    <div id="itemTitle12">
+                    </div>
+                    <hr style="color:lightblue">
+                    <div id="itemContainer121" class="itemContainer12">
+                        <div class="operator12"></div>
+                        <div class="messageOp12">右旋轉7位元</div>
+                        <div class="messageItemOp12"></div>
+                    </div>
+                    <div id="itemContainer122" class="itemContainer12">
+                        <div class="operator12">⊕</div>
+                        <div class="messageOp12">右旋轉18位元</div>
+                        <div class="messageItemOp12"></div>
+                    </div>
+                    <div id="itemContainer123" class="itemContainer12">
+                        <div class="operator12">⊕</div>
+                        <div class="messageOp12">右移3位元</div>
+                        <div class="messageItemOp12"></div>
+                    </div>
+                    <hr style="color:lightgreen">
+                    <div id="itemContainer124" class="itemContainer12">
+                        <div class="operator12"></div>
+                        <div class="messageOp12"></div>
+                        <div class="messageItemOp12"></div>
+                    </div>
+                </div>
+
+                <div id="container13">
+                    <div id="itemContainer131" class="itemContainer13">
+                        <div class="operator13"></div>
+                        <div class="messageOp13"></div>
+                        <div class="messageItemOp13"></div>
+                    </div>
+                    <div id="itemContainer132" class="itemContainer13">
+                        <div class="operator13">+</div>
+                        <div class="messageOp13"></div>
+                        <div class="messageItemOp13"></div>
+                    </div>
+                    <div id="itemContainer133" class="itemContainer13">
+                        <div class="operator13">+</div>
+                        <div class="messageOp13"></div>
+                        <div class="messageItemOp13"></div>
+                    </div>
+                    <div id="itemContainer134" class="itemContainer13">
+                        <div class="operator13">+</div>
+                        <div class="messageOp13"></div>
+                        <div class="messageItemOp13"></div>
+                    </div>
+                    <hr>
+                    <div id="itemContainer135" class="itemContainer13">
+                        <div class="operator13"></div>
+                        <div class="messageOp13"></div>
+                        <div class="messageItemOp13"></div>
+                    </div>
+                    </div>
+                
+            </div>
+        </div>
+
+        <div id="process2">
+
+            <div id="processTitle2">第四步：雜凑迭代（計算過程）</div>
+            <div id="container20">
+                <div id="container20Title">起始雜凑數值</div>
+                <hr>
+                <div class="varContainerH">
+                    <div class="varNameH">H1</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H2</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H3</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H4</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H5</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H6</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H7</div>
+                    <div class="varValueH"></div>
+                </div>
+                <div class="varContainerH">
+                    <div class="varNameH">H8</div>
+                    <div class="varValueH"></div>
+                </div>
+            </div>
+            
+            <div id="container21">
+                <div id="container21Title">起始變數</div>
+                <hr>
+                <div class="varContainer">
+                    <div class="varName">a</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">b</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">c</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">d</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">e</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">f</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">g</div>
+                    <div class="varValue"></div>
+                </div>
+                <div class="varContainer">
+                    <div class="varName">h</div>
+                    <div class="varValue"></div>
+                </div>
+            </div>
+
+            
+
+            <div id="container22">
+                <div id="container22Title">Σ1(e) 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorSige"></div>
+                    <div class="operatorNameSige">右旋轉6位元</div>
+                    <div class="operatorResultSige"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorSige">⊕</div>
+                    <div class="operatorNameSige">右旋轉11位元</div>
+                    <div class="operatorResultSige"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorSige">⊕</div>
+                    <div class="operatorNameSige">右旋轉25位元</div>
+                    <div class="operatorResultSige"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorSige"></div>
+                    <div class="operatorNameSige">Σ1(e)</div>
+                    <div class="operatorResultSige"></div>
+                </div>
+            </div>
+
+            <div id="container23">
+                <div id="container23Title">Ch(e,f,g) 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorChefg"></div>
+                    <div class="operatorNameChefg">¬ e</div>
+                    <div class="operatorResultChefg"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorChefg"></div>
+                    <div class="operatorNameChefg">e ^ f</div>
+                    <div class="operatorResultChefg"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorChefg"></div>
+                    <div class="operatorNameChefg">¬ e ^ g</div>
+                    <div class="operatorResultChefg"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorChefg"></div>
+                    <div class="operatorNameChefg">(e ^ f) ⊕ (¬ e ^ g)</div>
+                    <div class="operatorResultChefg"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorChefg"></div>
+                    <div class="operatorNameChefg">Ch(e,f,g)</div>
+                    <div class="operatorResultChefg"></div>
+                </div>
+            </div>
+
+            <div id="container24">
+                <div id="container24Title">Σ0(a) 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorSiga"></div>
+                    <div class="operatorNameSiga">右旋轉2位元</div>
+                    <div class="operatorResultSiga"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorSiga">⊕</div>
+                    <div class="operatorNameSiga">右旋轉13位元</div>
+                    <div class="operatorResultSiga"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorSiga">⊕</div>
+                    <div class="operatorNameSiga">右旋轉22位元</div>
+                    <div class="operatorResultSiga"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorSiga"></div>
+                    <div class="operatorNameSiga">Σ0(a)</div>
+                    <div class="operatorResultSiga"></div>
+                </div>
+            </div>
+
+            <div id="container25">
+                <div id="container23Title">Maj(a,b,c) 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatormajabc"></div>
+                    <div class="operatorNameMajabc">a ^ b</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorMajabc"></div>
+                    <div class="operatorNameMajabc">a ^ c</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorMajabc"></div>
+                    <div class="operatorNameMajabc">b ^ c</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorMajabc"></div>
+                    <div class="operatorNameMajabc">(a ^ b) ⊕ (a ^ c)</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorMajabc"></div>
+                    <div class="operatorNameMajabc">(a ^ b) ⊕ (a ^ c) ⊕ (b ^ c)</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorMajabc"></div>
+                    <div class="operatorNameMajabc">Maj(a,b,c)</div>
+                    <div class="operatorResultMajabc"></div>
+                </div>
+            </div>
+             <div id="container26">
+                <div id="container26Title">T1 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorT1"></div>
+                    <div class="operatorNameT1">h</div>
+                    <div class="operatorResultT1"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorT1">+</div>
+                    <div class="operatorNameT1">Σ1(e)</div>
+                    <div class="operatorResultT1"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorT1">+</div>
+                    <div class="operatorNameT1">Ch(e,f,g)</div>
+                    <div class="operatorResultT1"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorT1">+</div>
+                    <div class="operatorNameT1"></div>
+                    <div class="operatorResultT1"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorT1">+</div>
+                    <div class="operatorNameT1"></div>
+                    <div class="operatorResultT1"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorT1"></div>
+                    <div class="operatorNameT1">T1</div>
+                    <div class="operatorResultT1"></div>
+                </div>
+            </div>
+
+
+            <div id="container27">
+                <div id="container27Title">T2 計算</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorT2"></div>
+                    <div class="operatorNameT2">Σ0(a)</div>
+                    <div class="operatorResultT2"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorT2">+</div>
+                    <div class="operatorNameT2">Maj(a,b,c)</div>
+                    <div class="operatorResultT2"></div>
+                </div>
+                <hr>
+                 <div class="calcContainer">
+                    <div class="operatorT2"></div>
+                    <div class="operatorNameT2">T2</div>
+                    <div class="operatorResultT2"></div>
+                </div>
+            </div>
+
+             <div id="container28">
+                <div id="container28Title">新變數</div>
+                <hr>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">h = g =</div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">g = f = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">f = e = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">e = d+T1 = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">d = c = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">c = b = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">b = a = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+                <div class="calcContainer">
+                    <div class="operatorNameNewVar">a = T1+T2 = </div>
+                    <div class="operatorResultNewVar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="KConstant">
+             <div id="kTitle">第四步：雜凑迭代 (K-常數)</div>
+
+            <div id="kContent">
+                <!-- k constant column appended in JS-->
+            </div>
+        </div>
+        <div id="result">
+            <div id="resultTitle">第五步：雜凑計算</div>
+
+            <div id="calcHashContainer">
+                <!-- Children elements appended in JS-->
+            </div>
+
+            <div id="resultContent">
+                <div id="resultContentTitle">把新H1到新H8整合，我們得出雜凑結果是:</div>
+                <div id="resultContentResult"></div>
+            </div>
+        </div>
+        <div id="disclaimer" style="color:white">
+           Program solely developed by <a href="https://github.com/Ilovecheese1234/SHA256demo" style="color:white">Ilovecheese1234</a>. UI inspired by <a href="https://github.com/dmarman/sha256algorithm" style="color:white">manceraio</a> <br>Completed on 28/6/2025. Latest update on 30/6/2025 <br> 8536414dafb3195704f796b7074008f468b64b4d69461356924ddf57f36f42a
+        </div>
+    </div>
+    
+    <script src="sha256.js"></script>
+</body>
+</html>
